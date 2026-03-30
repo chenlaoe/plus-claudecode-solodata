@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小王 · 数学学情周报 W13｜2026年3月23日–29日</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  /* ===== 基础重置 & CSS 变量 ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f5f6fa;
+    --card: #ffffff;
+    --border: #e2e6f0;
+    --text: #1a1d2e;
+    --muted: #6b7280;
+    --accent-blue: #3b6fd4;
+    --accent-green: #22a06b;
+    --accent-red: #e53e3e;
+    --accent-orange: #dd6b20;
+    --accent-yellow: #d69e2e;
+    --accent-purple: #7c3aed;
+    --tag-wechat: #1aad19;
+    --tag-local: #0066cc;
+    --tag-drive: #fbbc04;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --radius: 12px;
+  }
+  body {
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 0 0 60px 0;
+  }
+
+  /* ===== 顶部 Hero ===== */
+  .hero {
+    background: linear-gradient(135deg, #1a237e 0%, #283593 40%, #3949ab 100%);
+    color: white;
+    padding: 40px 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+  .hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .hero-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 20px; }
+  .hero-meta-item { text-align: center; }
+  .hero-meta-item .val {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .hero-meta-item .val.red { color: #fc8181; }
+  .hero-meta-item .val.green { color: #68d391; }
+  .hero-meta-item .label { font-size: 12px; opacity: 0.75; margin-top: 4px; }
+  .hero-divider { width: 1px; background: rgba(255,255,255,0.2); align-self: stretch; }
+  .score-bar-wrap { margin-top: 24px; }
+  .score-bar-label { display: flex; justify-content: space-between; font-size: 13px; opacity: 0.85; margin-bottom: 6px; }
+  .score-bar-bg { background: rgba(255,255,255,0.15); border-radius: 6px; height: 10px; }
+  .score-bar-fill { height: 10px; border-radius: 6px; background: linear-gradient(90deg, #fc8181, #f6ad55); transition: width 1s ease; }
+  .avg-bar-fill { height: 10px; border-radius: 6px; background: rgba(255,255,255,0.5); transition: width 1s ease; }
+
+  /* ===== 主体布局 ===== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px 0; }
+  .section { margin-bottom: 36px; }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 24px;
+  }
+
+  /* ===== 数据来源标签 ===== */
+  .src-tag {
+    display: inline-block;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+  .src-wechat { background: #e6f7e5; color: var(--tag-wechat); border: 1px solid #b7eab5; }
+  .src-local  { background: #e6f0ff; color: var(--tag-local);  border: 1px solid #b3d1ff; }
+  .src-drive  { background: #fff8e1; color: #b45309;           border: 1px solid #fde68a; }
+  .src-calc   { background: #f3e8ff; color: var(--accent-purple); border: 1px solid #ddd6fe; }
+
+  /* ===== §1 信息来源地图 ===== */
+  .source-map {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .source-island {
+    border-radius: 10px;
+    padding: 20px;
+    border: 2px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .source-island:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .source-island.wechat { background: #f0fdf4; border-color: #86efac; }
+  .source-island.local  { background: #eff6ff; border-color: #93c5fd; }
+  .source-island.drive  { background: #fffbeb; border-color: #fcd34d; }
+  .island-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .island-icon { font-size: 24px; }
+  .island-title { font-size: 14px; font-weight: 700; }
+  .island-count {
+    margin-left: auto;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .island-files { list-style: none; }
+  .island-files li {
+    font-size: 13px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #e5e7eb;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    color: #374151;
+  }
+  .island-files li:last-child { border-bottom: none; }
+  .file-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .file-desc { font-size: 11px; color: var(--muted); display: block; margin-top: 1px; }
+  .source-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--muted);
+  }
+  .source-map-row {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr 40px 1fr;
+    gap: 0;
+    align-items: center;
+  }
+
+  /* ===== §2 老师要求 vs 实际表现 ===== */
+  .vs-table { width: 100%; border-collapse: collapse; }
+  .vs-table thead th {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  .vs-table thead th:first-child { color: var(--accent-blue); }
+  .vs-table thead th:nth-child(2) { color: var(--accent-orange); }
+  .vs-table thead th:nth-child(3) { color: var(--muted); width: 100px; text-align: center; }
+  .vs-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  .vs-table tbody tr:hover { background: #f9fafb; }
+  .vs-table tbody td { padding: 14px 16px; font-size: 14px; vertical-align: top; }
+  .vs-table tbody tr.gap-critical { background: #fff5f5; }
+  .vs-table tbody tr.gap-critical td { border-left: 3px solid var(--accent-red); }
+  .vs-table tbody tr.gap-critical td:first-child { border-left: none; }
+  .gap-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .gap-high   { background: #fff5f5; color: var(--accent-red); border: 1px solid #fed7d7; }
+  .gap-medium { background: #fffbeb; color: var(--accent-yellow); border: 1px solid #fef3c7; }
+  .gap-low    { background: #f0fdf4; color: var(--accent-green); border: 1px solid #bbf7d0; }
+  .perf-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .perf-fail { background: #fff5f5; color: var(--accent-red); }
+  .perf-partial { background: #fffbeb; color: var(--accent-orange); }
+  .perf-pass { background: #f0fdf4; color: var(--accent-green); }
+
+  /* ===== §3 错题病历卡 ===== */
+  .error-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+  .error-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .error-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+  .error-card-header {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .error-card-header.type-choice  { background: #fef3c7; }
+  .error-card-header.type-fill    { background: #dbeafe; }
+  .error-card-header.type-problem { background: #f3e8ff; }
+  .card-q-num { font-size: 16px; font-weight: 800; }
+  .card-q-type { font-size: 12px; color: var(--muted); }
+  .card-score-badge {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: white;
+    border: 1.5px solid #e5e7eb;
+  }
+  .card-score-badge.full { color: var(--accent-green); border-color: #86efac; }
+  .card-score-badge.partial { color: var(--accent-orange); border-color: #fcd34d; }
+  .card-score-badge.fail { color: var(--accent-red); border-color: #fca5a5; }
+  .error-card-body { padding: 16px 18px; }
+  .card-row { margin-bottom: 10px; }
+  .card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .card-value { font-size: 13px; line-height: 1.5; }
+  .ans-wrong { color: var(--accent-red); font-weight: 600; text-decoration: line-through; }
+  .ans-right { color: var(--accent-green); font-weight: 600; }
+  .card-textbook {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f5f3ff;
+    color: var(--accent-purple);
+    border: 1px solid #ddd6fe;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .card-error-type {
+    display: inline-block;
+    background: #fff5f5;
+    color: var(--accent-red);
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .card-nlm-note {
+    background: #f9fafb;
+    border-left: 3px solid var(--accent-purple);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #374151;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* ===== §4 对比图表 ===== */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .chart-card { background: var(--card); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); padding: 20px; }
+  .chart-title { font-size: 14px; font-weight: 700; margin-bottom: 16px; color: var(--text); }
+  .chart-wrap { position: relative; height: 220px; }
+  .trend-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .trend-table th { padding: 8px 12px; background: #f9fafb; font-weight: 700; font-size: 12px; text-align: left; border-bottom: 2px solid var(--border); }
+  .trend-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .trend-worse { color: var(--accent-red); font-weight: 600; }
+  .trend-better { color: var(--accent-green); font-weight: 600; }
+  .trend-new { color: var(--accent-blue); font-weight: 600; }
+  .trend-stable { color: var(--muted); }
+  .trend-icon { font-size: 16px; margin-right: 4px; }
+
+  /* ===== §5 行动建议 ===== */
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .action-card {
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .action-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .action-card.priority-1::before { background: var(--accent-red); }
+  .action-card.priority-2::before { background: var(--accent-orange); }
+  .action-card.priority-3::before { background: var(--accent-blue); }
+  .action-priority {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .action-card.priority-1 .action-priority { color: var(--accent-red); }
+  .action-card.priority-2 .action-priority { color: var(--accent-orange); }
+  .action-card.priority-3 .action-priority { color: var(--accent-blue); }
+  .action-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .action-detail { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .action-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .action-pill {
+    background: #f3f4f6;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #374151;
+  }
+
+  /* ===== 工具栏 ===== */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+  }
+  .nav-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    color: var(--text);
+  }
+  .nav-btn:hover { background: var(--accent-blue); color: white; border-color: var(--accent-blue); }
+  .nav-btn.active { background: var(--accent-blue); color: white; border-color: var(--accent-blue); }
+  .toolbar-logo { font-size: 13px; font-weight: 700; color: var(--muted); margin-right: 8px; white-space: nowrap; }
+
+  /* ===== 来源图例 ===== */
+  .source-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 768px) {
+    .source-map-row { grid-template-columns: 1fr; }
+    .source-arrow { transform: rotate(90deg); }
+    .charts-grid { grid-template-columns: 1fr; }
+    .action-grid { grid-template-columns: 1fr; }
+    .hero { padding: 24px 20px; }
+    .container { padding: 20px 16px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Hero ===== -->
+<div class="hero">
+  <div class="hero-badge">📊 初二3班 · 数学学情周报</div>
+  <h1>小王 · W13 周报　<span style="font-size:16px;opacity:0.7;font-weight:400">2026年3月23日–29日</span></h1>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <div class="val red">63</div>
+      <div class="label">本周得分 /100</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <div class="val" style="color:#93c5fd">72</div>
+      <div class="label">班级平均分</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <div class="val red">−9</div>
+      <div class="label">与均值差距</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <div class="val red">−8</div>
+      <div class="label">较上周变化</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <div class="val" style="color:#fcd34d">7</div>
+      <div class="label">错题数（含部分分）</div>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-meta-item">
+      <div class="val" style="color:#f97316">10</div>
+      <div class="label">读取文件总数</div>
+    </div>
+  </div>
+  <div class="score-bar-wrap" style="max-width:500px;margin-top:20px">
+    <div class="score-bar-label"><span>小王 63分</span><span>班级均值 72分</span></div>
+    <div style="position:relative;height:10px;margin-bottom:6px">
+      <div class="score-bar-bg" style="position:absolute;width:100%;top:0"></div>
+      <div class="score-bar-fill" id="scoreBar" style="position:absolute;width:0%;top:0"></div>
+      <div style="position:absolute;left:72%;top:-4px;height:18px;width:2px;background:rgba(255,255,255,0.5)"></div>
+    </div>
+    <div style="font-size:11px;opacity:0.6">▲ 班级均值 72分</div>
+  </div>
+</div>
+
+<!-- ===== 导航工具栏 ===== -->
+<div class="toolbar">
+  <span class="toolbar-logo">W13报告</span>
+  <button class="nav-btn active" onclick="scrollToSection('s1')">🗺 数据来源</button>
+  <button class="nav-btn" onclick="scrollToSection('s2')">📋 要求对照</button>
+  <button class="nav-btn" onclick="scrollToSection('s3')">🩺 错题病历</button>
+  <button class="nav-btn" onclick="scrollToSection('s4')">📈 周对比</button>
+  <button class="nav-btn" onclick="scrollToSection('s5')">🎯 行动建议</button>
+</div>
+
+<div class="container">
+
+<!-- ===== §1 信息来源地图 ===== -->
+<div class="section" id="s1">
+  <div class="section-title">
+    <div class="icon" style="background:#e0f2fe">🗺</div>
+    信息来源地图
+    <span style="font-size:13px;font-weight:400;color:var(--muted)">— 本报告数据来自 3 个孤岛，共 10 个文件</span>
+  </div>
+  <div class="card">
+    <div class="source-map-row">
+      <!-- 孤岛1：微信下载 -->
+      <div class="source-island wechat">
+        <div class="island-header">
+          <div class="island-icon">💬</div>
+          <div>
+            <div class="island-title">本地 · 微信下载</div>
+            <div style="font-size:11px;color:var(--muted)">C:\…\微信下载\</div>
+          </div>
+          <div class="island-count">3</div>
+        </div>
+        <ul class="island-files">
+          <li><span class="file-icon">📝</span><div><div>家长群聊天记录_本周.txt</div><span class="file-desc">老师通知、周测范围、针对小王的建议</span></div></li>
+          <li><span class="file-icon">📄</span><div><div>第五单元知识点总结.txt</div><span class="file-desc">张老师整理，角平分线性质定理</span></div></li>
+          <li><span class="file-icon">🔑</span><div><div>周测参考答案.txt</div><span class="file-desc">全卷标准答案，含解答题解法</span></div></li>
+        </ul>
+      </div>
+      <div class="source-arrow">→</div>
+      <!-- 孤岛2：本周文件夹 -->
+      <div class="source-island local">
+        <div class="island-header">
+          <div class="island-icon">💻</div>
+          <div>
+            <div class="island-title">本地 · 本周文件夹</div>
+            <div style="font-size:11px;color:var(--muted)">C:\…\本周\</div>
+          </div>
+          <div class="island-count">4</div>
+        </div>
+        <ul class="island-files">
+          <li><span class="file-icon">📋</span><div><div>数学周测_小王试卷_正面.txt</div><span class="file-desc">选择题+填空题，含对错标注</span></div></li>
+          <li><span class="file-icon">📋</span><div><div>数学周测_小王试卷_反面.txt</div><span class="file-desc">解答题5题，含得分和错因</span></div></li>
+          <li><span class="file-icon">✏️</span><div><div>数学网课笔记_0326.txt</div><span class="file-desc">3月26日网课，全等三角形复习</span></div></li>
+          <li><span class="file-icon">📊</span><div><div>上周报告_卷面分析_W12.txt</div><span class="file-desc">W12薄弱点，用于本周横向对比</span></div></li>
+        </ul>
+      </div>
+      <div class="source-arrow">→</div>
+      <!-- 孤岛3：Google Drive -->
+      <div class="source-island drive">
+        <div class="island-header">
+          <div class="island-icon">☁️</div>
+          <div>
+            <div class="island-title">Google Drive</div>
+            <div style="font-size:11px;color:var(--muted)">gdrive:// · AI导出文档</div>
+          </div>
+          <div class="island-count">3</div>
+        </div>
+        <ul class="island-files">
+          <li><span class="file-icon">🤖</span><div><div>数学错题分析测试</div><span class="file-desc">Gemini导出：错题诊断结论</span></div></li>
+          <li><span class="file-icon">📚</span><div><div>NLM笔记_全等三角形教材溯源</div><span class="file-desc">NotebookLM：P.37-41章节索引</span></div></li>
+          <li><span class="file-icon">📚</span><div><div>NLM笔记_角平分线知识点梳理</div><span class="file-desc">NotebookLM：P.45-52章节索引</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:20px;padding:14px;background:#f9fafb;border-radius:8px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px">
+      <span>🔗</span>
+      <span>三个孤岛数据经本报告整合：微信群提供<strong>老师意图</strong>，本地试卷提供<strong>实际表现</strong>，Google Drive提供<strong>AI诊断与教材溯源</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== §2 老师要求 vs 实际表现 ===== -->
+<div class="section" id="s2">
+  <div class="section-title">
+    <div class="icon" style="background:#fef3c7">📋</div>
+    老师要求 vs 实际表现 对照
+    <span style="font-size:13px;font-weight:400;color:var(--muted)">— 红底行为差距最大项</span>
+  </div>
+  <div class="card">
+    <div class="source-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#e53e3e"></div>差距大（高风险）</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#d69e2e"></div>差距中</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#22a06b"></div>基本掌握</div>
+    </div>
+    <table class="vs-table">
+      <thead>
+        <tr>
+          <th>📢 老师要求（必考内容）</th>
+          <th>📝 小王实际表现</th>
+          <th>差距评级</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="gap-critical">
+          <td>
+            <strong>SAS判定方法</strong>——必须是两边的<em>夹角</em><br>
+            <small style="color:var(--muted)">微信群3月27日重点提醒 · 网课笔记0326 · NLM溯源P.37</small>
+          </td>
+          <td>
+            <span class="perf-tag perf-fail">✗ 失败</span><br>
+            <small>选择题第3题写D（正确A），解答17题写成SSA判定（扣4分），<strong>两处同一错误</strong></small>
+          </td>
+          <td><span class="gap-badge gap-high">🔴 高风险</span></td>
+        </tr>
+        <tr class="gap-critical">
+          <td>
+            <strong>辅助线添加</strong>——角平分线性质应用必须<br>作垂线
+            <br><small style="color:var(--muted)">微信群3月27日 · NLM笔记P.49-51 · Gemini分析</small>
+          </td>
+          <td>
+            <span class="perf-tag perf-fail">✗ 失败</span><br>
+            <small>选择题第7题错（辅助线思路缺失），解答20题辅助线画错导致全题方向偏错（得2/10）</small>
+          </td>
+          <td><span class="gap-badge gap-high">🔴 高风险</span></td>
+        </tr>
+        <tr>
+          <td>
+            <strong>角平分线性质定理</strong>——到两边距离相等<br>
+            <small style="color:var(--muted)">知识点总结 · NLM笔记P.45-47</small>
+          </td>
+          <td>
+            <span class="perf-tag perf-partial">△ 部分掌握</span><br>
+            <small>解答18题满分（角平分线+HL），但第7题选择/解答19(2)证明未完成</small>
+          </td>
+          <td><span class="gap-badge gap-medium">🟡 待巩固</span></td>
+        </tr>
+        <tr>
+          <td>
+            <strong>全等三角形对应关系</strong>——对应边、对应角<br>
+            <small style="color:var(--muted)">微信群3月27日 · NLM溯源P.37-41</small>
+          </td>
+          <td>
+            <span class="perf-tag perf-partial">△ 部分掌握</span><br>
+            <small>填空13题写"相似"（应为全等），概念未完全厘清；解答21(2)角度算错</small>
+          </td>
+          <td><span class="gap-badge gap-medium">🟡 待巩固</span></td>
+        </tr>
+        <tr>
+          <td>
+            <strong>ASA / AAS 判定方法</strong><br>
+            <small style="color:var(--muted)">网课笔记0326 · NLM溯源P.39</small>
+          </td>
+          <td>
+            <span class="perf-tag perf-partial">△ 部分掌握</span><br>
+            <small>解答19(1) ASA写对，但DE计算结果错（4cm→应为3cm）</small>
+          </td>
+          <td><span class="gap-badge gap-medium">🟡 待巩固</span></td>
+        </tr>
+        <tr>
+          <td>
+            <strong>角平分线逆定理</strong><br>
+            <small style="color:var(--muted)">知识点总结 · NLM笔记P.47</small>
+          </td>
+          <td>
+            <span class="perf-tag perf-pass">✓ 掌握</span><br>
+            <small>解答18题正确应用HL判定，逆定理理解到位</small>
+          </td>
+          <td><span class="gap-badge gap-low">🟢 已掌握</span></td>
+        </tr>
+        <tr>
+          <td>
+            <strong>SSS判定方法</strong><br>
+            <small style="color:var(--muted)">NLM溯源P.41 · 网课笔记0326</small>
+          </td>
+          <td>
+            <span class="perf-tag perf-pass">✓ 掌握</span><br>
+            <small>涉及SSS的题目（选择1、填空11）均正确</small>
+          </td>
+          <td><span class="gap-badge gap-low">🟢 已掌握</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ===== §3 错题病历卡 ===== -->
+<div class="section" id="s3">
+  <div class="section-title">
+    <div class="icon" style="background:#fff5f5">🩺</div>
+    错题病历卡
+    <span style="font-size:13px;font-weight:400;color:var(--muted)">— 共 7 道错题（含部分得分题）</span>
+  </div>
+  <div class="error-cards">
+
+    <!-- 卡片1：选择题第3题 -->
+    <div class="error-card">
+      <div class="error-card-header type-choice">
+        <div>
+          <div class="card-q-num">第3题 · 选择题</div>
+          <div class="card-q-type">全等三角形判定</div>
+        </div>
+        <div class="card-score-badge fail">0 / 3分</div>
+      </div>
+      <div class="error-card-body">
+        <div class="card-row">
+          <div class="card-label">题目描述</div>
+          <div class="card-value">判断哪种情况能确定两三角形全等（SAS判定相关）</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">小王答案 → 正确答案</div>
+          <div class="card-value">
+            <span class="ans-wrong">D</span> &nbsp;→&nbsp; <span class="ans-right">A</span>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">错因分析</div>
+          <div class="card-value"><span class="card-error-type">概念混淆：SAS ↔ SSA</span></div>
+          <div class="card-value" style="margin-top:6px;font-size:13px">SAS要求是两边的<strong>夹角</strong>；选了非夹角情形（SSA），而SSA无法判定全等</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">教材溯源</div>
+          <div><span class="card-textbook">📚 人教版八上 P.37–38</span></div>
+          <div class="card-nlm-note">NLM笔记：P.38 明确给出 SSA 不能判定全等的<strong>反例</strong>，是本错误的直接对照点。<span class="src-tag src-drive">Google Drive</span></div>
+        </div>
+        <div style="margin-top:6px"><span class="src-tag src-local">本地试卷</span> <span class="src-tag src-wechat">微信群老师点名</span> <span class="src-tag src-drive">Gemini分析</span></div>
+      </div>
+    </div>
+
+    <!-- 卡片2：选择题第7题 -->
+    <div class="error-card">
+      <div class="error-card-header type-choice">
+        <div>
+          <div class="card-q-num">第7题 · 选择题</div>
+          <div class="card-q-type">角平分线性质应用</div>
+        </div>
+        <div class="card-score-badge fail">0 / 3分</div>
+      </div>
+      <div class="error-card-body">
+        <div class="card-row">
+          <div class="card-label">题目描述</div>
+          <div class="card-value">角平分线性质应用，需添加辅助线（作垂线）</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">小王答案 → 正确答案</div>
+          <div class="card-value">
+            <span class="ans-wrong">C</span> &nbsp;→&nbsp; <span class="ans-right">A</span>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">错因分析</div>
+          <div class="card-value"><span class="card-error-type">策略缺失：未意识到需要辅助线</span></div>
+          <div class="card-value" style="margin-top:6px;font-size:13px">角平分线性质的标准解法：<strong>从点向两边作垂线</strong>，形成全等三角形</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">教材溯源</div>
+          <div><span class="card-textbook">📚 人教版八上 P.49–51</span></div>
+          <div class="card-nlm-note">NLM笔记：P.49-51 题型1/2 专项讲解辅助线作法。<span class="src-tag src-drive">Google Drive</span></div>
+        </div>
+        <div style="margin-top:6px"><span class="src-tag src-local">本地试卷</span> <span class="src-tag src-wechat">微信群老师点名</span> <span class="src-tag src-drive">Gemini分析</span></div>
+      </div>
+    </div>
+
+    <!-- 卡片3：选择题第9题 -->
+    <div class="error-card">
+      <div class="error-card-header type-choice">
+        <div>
+          <div class="card-q-num">第9题 · 选择题</div>
+          <div class="card-q-type">综合判断</div>
+        </div>
+        <div class="card-score-badge fail">0 / 3分</div>
+      </div>
+      <div class="error-card-body">
+        <div class="card-row">
+          <div class="card-label">题目描述</div>
+          <div class="card-value">全等三角形相关综合判断题</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">小王答案 → 正确答案</div>
+          <div class="card-value">
+            <span class="ans-wrong">A</span> &nbsp;→&nbsp; <span class="ans-right">B</span>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">错因分析</div>
+          <div class="card-value"><span class="card-error-type">判断失误</span></div>
+          <div class="card-value" style="margin-top:6px;font-size:13px">具体题目内容待核查；与全等判定综合概念相关</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">教材溯源</div>
+          <div><span class="card-textbook">📚 人教版八上 P.37–41</span></div>
+        </div>
+        <div style="margin-top:6px"><span class="src-tag src-local">本地试卷</span></div>
+      </div>
+    </div>
+
+    <!-- 卡片4：填空题第13题 -->
+    <div class="error-card">
+      <div class="error-card-header type-fill">
+        <div>
+          <div class="card-q-num">第13题 · 填空题</div>
+          <div class="card-q-type">全等概念辨析</div>
+        </div>
+        <div class="card-score-badge fail">0 / 3分</div>
+      </div>
+      <div class="error-card-body">
+        <div class="card-row">
+          <div class="card-label">小王答案 → 正确答案</div>
+          <div class="card-value">
+            <span class="ans-wrong">相似</span> &nbsp;→&nbsp; <span class="ans-right">全等</span>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">错因分析</div>
+          <div class="card-value"><span class="card-error-type">概念混淆：全等 ≠ 相似</span></div>
+          <div class="card-value" style="margin-top:6px;font-size:13px">全等三角形形状<strong>且</strong>大小相等；相似三角形仅形状相同。这是基础概念区分</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">教材溯源</div>
+          <div><span class="card-textbook">📚 人教版八上 P.37</span></div>
+        </div>
+        <div style="margin-top:6px"><span class="src-tag src-local">本地试卷</span></div>
+      </div>
+    </div>
+
+    <!-- 卡片5：填空题第15题 -->
+    <div class="error-card">
+      <div class="error-card-header type-fill">
+        <div>
+          <div class="card-q-num">第15题 · 填空题</div>
+          <div class="card-q-type">角平分线计算</div>
+        </div>
+        <div class="card-score-badge fail">0 / 3分</div>
+      </div>
+      <div class="error-card-body">
+        <div class="card-row">
+          <div class="card-label">小王答案 → 正确答案</div>
+          <div class="card-value">
+            <span class="ans-wrong">3cm</span> &nbsp;→&nbsp; <span class="ans-right">2.5cm</span>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">错因分析</div>
+          <div class="card-value"><span class="card-error-type">计算粗心</span></div>
+          <div class="card-value" style="margin-top:6px;font-size:13px">角平分线性质建立方程的思路正确，但计算过程出现算术错误</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">教材溯源</div>
+          <div><span class="card-textbook">📚 人教版八上 P.45–47</span></div>
+        </div>
+        <div style="margin-top:6px"><span class="src-tag src-local">本地试卷</span></div>
+      </div>
+    </div>
+
+    <!-- 卡片6：解答第17题 -->
+    <div class="error-card">
+      <div class="error-card-header type-problem">
+        <div>
+          <div class="card-q-num">第17题 · 解答题</div>
+          <div class="card-q-type">SAS判定全等（证明题）</div>
+        </div>
+        <div class="card-score-badge partial">6 / 10分</div>
+      </div>
+      <div class="error-card-body">
+        <div class="card-row">
+          <div class="card-label">题目描述</div>
+          <div class="card-value">利用SAS判定△ABD ≅ △ACD，写出完整证明过程</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">小王表现</div>
+          <div class="card-value">✅ 公共边AD=AD ✅ AB=AC<br><span class="ans-wrong">✗ 判定理由写成"SSA"</span>（应为SAS）</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">错因分析</div>
+          <div class="card-value"><span class="card-error-type">概念混淆：SAS ↔ SSA（第三次出现）</span></div>
+          <div class="card-value" style="margin-top:6px;font-size:13px">思路完全正确，仅最后命名写错。说明知道用哪个定理，但<strong>定理名称记忆不稳定</strong></div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">教材溯源</div>
+          <div><span class="card-textbook">📚 人教版八上 P.37 例1</span></div>
+          <div class="card-nlm-note">NLM笔记：P.37 例1 SAS基础应用，P.38 SSA反例。建议同时对读两页。<span class="src-tag src-drive">Google Drive</span></div>
+        </div>
+        <div style="margin-top:6px"><span class="src-tag src-local">本地试卷</span> <span class="src-tag src-wechat">微信群老师点名</span></div>
+      </div>
+    </div>
+
+    <!-- 卡片7：解答第19题 -->
+    <div class="error-card">
+      <div class="error-card-header type-problem">
+        <div>
+          <div class="card-q-num">第19题 · 解答题</div>
+          <div class="card-q-type">ASA判定 + 角平分线证明（综合）</div>
+        </div>
+        <div class="card-score-badge partial">5 / 12分</div>
+      </div>
+      <div class="error-card-body">
+        <div class="card-row">
+          <div class="card-label">小王表现</div>
+          <div class="card-value">
+            (1) ASA判定写对，但DE计算 <span class="ans-wrong">4cm</span>（正确 <span class="ans-right">3cm</span>）<br>
+            (2) 证明DF=EF：只写"因为角平分线所以…"，<strong>未完成</strong>
+          </div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">错因分析</div>
+          <div class="card-value"><span class="card-error-type">计算粗心</span> + <span class="card-error-type" style="margin-left:4px">证明步骤不完整</span></div>
+          <div class="card-value" style="margin-top:6px;font-size:13px">(2)证明思路：利用角平分线性质+全等推出DF=EF，需要2-3步，卡在推理链中间</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">教材溯源</div>
+          <div><span class="card-textbook">📚 人教版八上 P.39 例3 + P.49 题型1</span></div>
+          <div class="card-nlm-note">NLM笔记：P.49-51 "题型1：已知角平分线，构造全等三角形证明线段相等"<span class="src-tag src-drive">Google Drive</span></div>
+        </div>
+        <div style="margin-top:6px"><span class="src-tag src-local">本地试卷</span></div>
+      </div>
+    </div>
+
+    <!-- 卡片8：解答第20题 -->
+    <div class="error-card">
+      <div class="error-card-header type-problem">
+        <div>
+          <div class="card-q-num">第20题 · 解答题</div>
+          <div class="card-q-type">AAS判定（需辅助线）</div>
+        </div>
+        <div class="card-score-badge fail">2 / 10分</div>
+      </div>
+      <div class="error-card-body">
+        <div class="card-row">
+          <div class="card-label">小王表现</div>
+          <div class="card-value"><span class="ans-wrong">辅助线画错位置</span>，导致整题推导方向偏错，只得基础分2分</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">错因分析</div>
+          <div class="card-value"><span class="card-error-type">策略失误：辅助线位置错误（第二次）</span></div>
+          <div class="card-value" style="margin-top:6px;font-size:13px">AAS题型中辅助线是解题关键。一旦辅助线画错，后续推导全部失效</div>
+        </div>
+        <div class="card-row">
+          <div class="card-label">教材溯源</div>
+          <div><span class="card-textbook">📚 人教版八上 P.39–40 例3</span></div>
+          <div class="card-nlm-note">NLM笔记：综合练习 P.42-43，混合判定方法选择题中含辅助线作法训练。<span class="src-tag src-drive">Google Drive</span></div>
+        </div>
+        <div style="margin-top:6px"><span class="src-tag src-local">本地试卷</span></div>
+      </div>
+    </div>
+
+  </div><!-- end error-cards -->
+</div>
+
+<!-- ===== §4 周对比趋势 ===== -->
+<div class="section" id="s4">
+  <div class="section-title">
+    <div class="icon" style="background:#f0fdf4">📈</div>
+    W12 → W13 趋势对比
+  </div>
+  <div class="charts-grid">
+    <!-- 雷达图 -->
+    <div class="chart-card">
+      <div class="chart-title">各题型得分率对比</div>
+      <div class="chart-wrap">
+        <canvas id="radarChart"></canvas>
+      </div>
+    </div>
+    <!-- 柱状图 -->
+    <div class="chart-card">
+      <div class="chart-title">W12 vs W13 总分 / 均值</div>
+      <div class="chart-wrap">
+        <canvas id="barChart"></canvas>
+      </div>
+    </div>
+    <!-- 趋势表 -->
+    <div class="chart-card" style="grid-column: 1 / -1">
+      <div class="chart-title">知识点薄弱程度演变</div>
+      <table class="trend-table">
+        <thead>
+          <tr>
+            <th>知识点</th>
+            <th>W12（上周）</th>
+            <th>W13（本周）</th>
+            <th>变化趋势</th>
+            <th>数据来源</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SAS判定（SAS/SSA混淆）</strong></td>
+            <td>薄弱 — 67%错误率 <span class="src-tag src-local">W12报告</span></td>
+            <td>仍薄弱 — 选择3错、解答17写成SSA（3道题2处出错）</td>
+            <td><span class="trend-worse">⚠ 持续未改善</span><br><small>W12已标注为首要薄弱点，本周再次多题出错</small></td>
+            <td><span class="src-tag src-local">本地</span> <span class="src-tag src-wechat">微信群</span></td>
+          </tr>
+          <tr>
+            <td><strong>全等三角形对应关系</strong></td>
+            <td>薄弱 — 100%错误率 <span class="src-tag src-local">W12报告</span></td>
+            <td>填空13混淆全等/相似；解答21(2)角度算错</td>
+            <td><span class="trend-worse">↓ 未改善</span><br><small>概念混淆延伸到全等vs相似层面</small></td>
+            <td><span class="src-tag src-local">本地</span></td>
+          </tr>
+          <tr>
+            <td><strong>辅助线策略</strong></td>
+            <td>W12未考此知识点</td>
+            <td>两次失分（选择7、解答20），辅助线未画或画错</td>
+            <td><span class="trend-new">★ 本周新出现薄弱点</span></td>
+            <td><span class="src-tag src-local">本地</span> <span class="src-tag src-wechat">微信群</span> <span class="src-tag src-drive">Gemini</span></td>
+          </tr>
+          <tr>
+            <td><strong>角平分线性质定理</strong></td>
+            <td>W12未考此知识点</td>
+            <td>解答18满分；但第15题计算失误，第19(2)证明未完成</td>
+            <td><span class="trend-stable">→ 新单元，部分掌握</span><br><small>基本理解到位，计算和完整证明需练习</small></td>
+            <td><span class="src-tag src-local">本地</span></td>
+          </tr>
+          <tr>
+            <td><strong>轴对称变换</strong></td>
+            <td>基本掌握（1题错，计算粗心）</td>
+            <td>本周未考，无数据</td>
+            <td><span class="trend-stable">→ 无变化（未测试）</span></td>
+            <td><span class="src-tag src-local">W12报告</span></td>
+          </tr>
+          <tr>
+            <td><strong>ASA / AAS / SSS 判定</strong></td>
+            <td>未单独测试</td>
+            <td>解答19(1) ASA思路正确但计算错；涉及AAS的解答20全题方向错</td>
+            <td><span class="trend-stable">→ 思路掌握，执行层失误</span></td>
+            <td><span class="src-tag src-local">本地</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== §5 下周行动建议 ===== -->
+<div class="section" id="s5">
+  <div class="section-title">
+    <div class="icon" style="background:#f0f9ff">🎯</div>
+    下周行动建议
+    <span style="font-size:13px;font-weight:400;color:var(--muted)">— 优先级排序，附教材页码</span>
+  </div>
+  <div class="action-grid">
+    <div class="action-card priority-1">
+      <div class="action-priority">P1 · 最高优先级</div>
+      <div class="action-title">彻底区分 SAS vs SSA</div>
+      <div class="action-detail">
+        连续两周、本周3处出现同一错误。需做专项强化，不能只"知道"，要形成条件反射。<br><br>
+        <strong>具体动作：</strong><br>
+        ① 精读教材 P.37–38，抄写"夹角"定义3遍<br>
+        ② 完成 P.38 SSA反例的完整理解（画图+解释为何不成立）<br>
+        ③ 做 P.42-43 综合练习中所有涉及SAS/SSA判断的题
+      </div>
+      <div class="action-pills">
+        <span class="action-pill">📚 P.37–38</span>
+        <span class="action-pill">⏱ 40–60分钟</span>
+        <span class="action-pill">🔁 本周内完成</span>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted)">
+        来源：试卷（3处）+ 微信群老师点名 + Gemini分析 + NLM溯源
+      </div>
+    </div>
+
+    <div class="action-card priority-1">
+      <div class="action-priority">P1 · 最高优先级</div>
+      <div class="action-title">辅助线作垂线专项训练</div>
+      <div class="action-detail">
+        本周辅助线失分18分（选择7 + 解答20），是得分率最低的单一技能。老师也已预告下周专题补练。<br><br>
+        <strong>具体动作：</strong><br>
+        ① 重学 NLM笔记P.49–51"题型1：从角平分线上的点向两边作垂线"<br>
+        ② 重做解答20（辅助线重画，完整走一遍推导）<br>
+        ③ 配合老师下周专题课，课前先预习
+      </div>
+      <div class="action-pills">
+        <span class="action-pill">📚 P.49–51</span>
+        <span class="action-pill">⏱ 45分钟</span>
+        <span class="action-pill">🔁 重做错题</span>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted)">
+        来源：试卷（2处）+ 微信群老师点名 + Gemini分析 + NLM笔记
+      </div>
+    </div>
+
+    <div class="action-card priority-2">
+      <div class="action-priority">P2 · 次优先级</div>
+      <div class="action-title">全等 vs 相似概念固化</div>
+      <div class="action-detail">
+        填空13写"相似"说明基础概念仍不稳固，若下一单元遇到相似三角形会放大此问题。<br><br>
+        <strong>具体动作：</strong><br>
+        ① 查教材第12章开篇"全等三角形"的定义（大小+形状同时相等）<br>
+        ② 自制一张"全等 vs 相似"对比表（2列：定义/判定/图示）
+      </div>
+      <div class="action-pills">
+        <span class="action-pill">📚 P.37 定义</span>
+        <span class="action-pill">⏱ 20分钟</span>
+        <span class="action-pill">✏️ 手写对比表</span>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted)">
+        来源：试卷填空13
+      </div>
+    </div>
+
+    <div class="action-card priority-2">
+      <div class="action-priority">P2 · 次优先级</div>
+      <div class="action-title">证明题完整性练习</div>
+      <div class="action-detail">
+        解答19(2)证明写到一半停了，需要练习"写完整一条证明链"的习惯。<br><br>
+        <strong>具体动作：</strong><br>
+        ① 重做解答19(2)，对照参考答案写出完整步骤<br>
+        ② 每步写"依据：___定理"，培养格式习惯
+      </div>
+      <div class="action-pills">
+        <span class="action-pill">📚 P.47 逆定理</span>
+        <span class="action-pill">⏱ 30分钟</span>
+        <span class="action-pill">🔁 重做补全</span>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted)">
+        来源：试卷解答19(2)
+      </div>
+    </div>
+
+    <div class="action-card priority-3">
+      <div class="action-priority">P3 · 维持性练习</div>
+      <div class="action-title">计算准确性（减少粗心）</div>
+      <div class="action-detail">
+        填空15、解答19(1)、解答21(2)均因计算粗心失分（共扣约7分），思路正确但结果错。<br><br>
+        <strong>具体动作：</strong><br>
+        ① 做题后养成"代入验算"习惯（1分钟内完成）<br>
+        ② 不需要专门加练，但每次做题前提醒自己检查最后一步
+      </div>
+      <div class="action-pills">
+        <span class="action-pill">✓ 习惯养成</span>
+        <span class="action-pill">⏱ 日常嵌入</span>
+        <span class="action-pill">📌 代入验算</span>
+      </div>
+      <div style="margin-top:10px;font-size:11px;color:var(--muted)">
+        来源：填空15 + 解答19(1) + 解答21(2)
+      </div>
+    </div>
+
+    <!-- 总时间卡 -->
+    <div class="action-card" style="background:linear-gradient(135deg,#1a237e,#3949ab);color:white;border-color:transparent">
+      <div class="action-priority" style="color:rgba(255,255,255,0.7)">本周总投入估算</div>
+      <div class="action-title" style="color:white;font-size:20px">约 2.5–3 小时</div>
+      <div class="action-detail" style="color:rgba(255,255,255,0.8);font-size:13px">
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.15)">
+          <span>P1 SAS/SSA专项</span><span>60分钟</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.15)">
+          <span>P1 辅助线专项</span><span>45分钟</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.15)">
+          <span>P2 概念固化</span><span>20分钟</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0">
+          <span>P2 证明补全</span><span>30分钟</span>
+        </div>
+      </div>
+      <div style="margin-top:14px;font-size:12px;color:rgba(255,255,255,0.6)">⚠ 老师已安排下周专题补练，提前预习效果更佳</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== 底部 ===== -->
+<div style="margin-top:40px;padding:20px 24px;background:var(--card);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);font-size:12px;color:var(--muted)">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+    <div>
+      📄 <strong>数学学情周报 W13</strong>　|　2026年3月23日–29日　|　初二3班 · 小王
+    </div>
+    <div style="display:flex;gap:12px">
+      <span>数据源 <strong>10</strong> 个文件</span>
+      <span>生成工具 Claude Code + MCP</span>
+    </div>
+  </div>
+  <div style="margin-top:10px;display:flex;gap:16px;flex-wrap:wrap">
+    <span>微信下载 3文件 <span class="src-tag src-wechat">微信群</span></span>
+    <span>本周文件夹 4文件 <span class="src-tag src-local">本地</span></span>
+    <span>Google Drive 3文件 <span class="src-tag src-drive">Drive</span></span>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<script>
+// ===== 进入动画 =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('scoreBar').style.width = '63%';
+  }, 300);
+
+  // 导航激活
+  const sections = ['s1','s2','s3','s4','s5'];
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id;
+        navBtns.forEach((btn, i) => {
+          btn.classList.toggle('active', sections[i] === id);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+});
+
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ===== Chart.js 雷达图 =====
+const radarCtx = document.getElementById('radarChart').getContext('2d');
+new Chart(radarCtx, {
+  type: 'radar',
+  data: {
+    labels: ['选择题', '填空题', '解答题17', '解答题18', '解答题19', '解答题20', '解答题21'],
+    datasets: [
+      {
+        label: 'W12 参考',
+        data: [null, null, 65, null, null, null, null],
+        borderColor: 'rgba(59, 111, 212, 0.5)',
+        backgroundColor: 'rgba(59, 111, 212, 0.08)',
+        borderDash: [5, 5],
+        pointBackgroundColor: 'rgba(59, 111, 212, 0.5)',
+        borderWidth: 2,
+      },
+      {
+        label: 'W13 本周',
+        data: [70, 67, 60, 100, 42, 20, 70],
+        borderColor: '#e53e3e',
+        backgroundColor: 'rgba(229, 62, 62, 0.1)',
+        pointBackgroundColor: '#e53e3e',
+        borderWidth: 2,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      r: {
+        min: 0, max: 100,
+        ticks: { stepSize: 25, font: { size: 10 }, color: '#9ca3af' },
+        grid: { color: '#e5e7eb' },
+        pointLabels: { font: { size: 11 }, color: '#374151' },
+        angleLines: { color: '#e5e7eb' }
+      }
+    },
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 12 }, padding: 16 } }
+    }
+  }
+});
+
+// ===== 柱状图 =====
+const barCtx = document.getElementById('barChart').getContext('2d');
+new Chart(barCtx, {
+  type: 'bar',
+  data: {
+    labels: ['W12', 'W13'],
+    datasets: [
+      {
+        label: '小王得分',
+        data: [71, 63],
+        backgroundColor: ['rgba(59,111,212,0.7)', 'rgba(229,62,62,0.7)'],
+        borderColor: ['#3b6fd4', '#e53e3e'],
+        borderWidth: 2,
+        borderRadius: 6,
+        barPercentage: 0.5,
+      },
+      {
+        label: '班级均值',
+        data: [75, 72],
+        backgroundColor: ['rgba(107,114,128,0.2)', 'rgba(107,114,128,0.2)'],
+        borderColor: ['#9ca3af', '#9ca3af'],
+        borderWidth: 2,
+        borderDash: [4, 4],
+        borderRadius: 6,
+        barPercentage: 0.5,
+        type: 'bar',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      y: {
+        min: 40, max: 100,
+        ticks: { font: { size: 11 }, color: '#9ca3af' },
+        grid: { color: '#f3f4f6' }
+      },
+      x: {
+        ticks: { font: { size: 12, weight: '600' } },
+        grid: { display: false }
+      }
+    },
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 12 }, padding: 16 } },
+      tooltip: {
+        callbacks: {
+          afterLabel: (ctx) => ctx.dataset.label === '小王得分'
+            ? (ctx.dataIndex === 1 ? '差距：-9分（均值）' : '差距：-4分（均值）')
+            : ''
+        }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
